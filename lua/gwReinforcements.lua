@@ -607,6 +607,9 @@ function GwReinforcementsMainThread()
     setSupportArmyColor(armySupportIndex[teams[2]], factions[2])
 
     WaitSeconds(1)
+    while ScenarioInfo.IsSpawnPhase do
+        WaitSeconds(1)
+    end
 
     ---@type ArmySetup
     local armySetup = ScenarioInfo.ArmySetup
