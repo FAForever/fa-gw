@@ -6,6 +6,7 @@ local oldOnCreateHuman = oldAIBrain.OnCreateHuman
 local oldOnCreateAI = oldAIBrain.OnCreateAI
 
 ---@class GwAIBrain: AIBrain
+---@field StartPos Vector2
 ---@field SpecialAbilities table GW Addition
 ---@field SpecialAbilityUnits table GW Addition
 ---@field Support boolean Is this a GW support army?
@@ -226,4 +227,14 @@ AIBrain = Class(oldAIBrain) {
         end
         return r
     end,
+
+    ---@param self GwAIBrain
+    ---@return number
+    ---@return number
+    GetArmyStartPos = function(self)
+        if ScenarioInfo.IsSSL then
+            return self.StartPos.x, self.StartPos.y
+        end
+        return AIBrain_GetArmyStartPos(self)
+    end
 }
