@@ -235,6 +235,6 @@ AIBrain = Class(oldAIBrain) {
         if ScenarioInfo.IsSSL then
             return self.StartPos.x, self.StartPos.y
         end
-        return AIBrain_GetArmyStartPos(self)
+        return oldAIBrain.GetArmyStartPos(self)
     end
 }
