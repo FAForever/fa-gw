@@ -115,6 +115,7 @@ SSLMarker = Class(Bitmap)
 
 ---@class SSL.Timer : Group
 ---@field _text Text
+---@field _hintText Text
 SSLTimer = Class(Group)
 {
     ---@param self SSL.Timer
@@ -123,12 +124,18 @@ SSLTimer = Class(Group)
         Group.__init(self, parent)
 
         self._text = UIUtil.CreateText(self, '', 16, "Arial Black", true)
+        self._hintText = UIUtil.CreateText(self, 'Left click to select spawn location', 12, "Arial", true)
     end,
 
     ---@param self SSL.Timer
     InitLayout = function(self)
         LayoutFor(self._text)
             :AtCenterIn(self)
+            :Color('ffffffff')
+
+        LayoutFor(self._hintText)
+            :Below(self._text)
+            :AtHorizontalCenterIn(self)
             :Color('ffffffff')
 
         LayoutFor(self)
